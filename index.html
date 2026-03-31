@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Royale Boost</title>
+    <!-- Подключаем современный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2c3e50;
+            --clash-blue: #3498db;
+            --clash-gold: #f1c40f;
+            --clash-gold-hover: #d4ac0d;
+            --bg-gradient: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            --card-bg: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Градиентный фон */
+            background: var(--bg-gradient);
+            color: #333;
+        }
+
+        .main-card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border-top: 5px solid var(--clash-gold);
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            font-weight: 800;
+            margin-bottom: 10px;
+            font-size: 2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: var(--clash-blue);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        p { line-height: 1.6; color: #555; }
+
+        /* Бейдж проекта */
+        .project-badge {
+            display: inline-block;
+            background: var(--clash-blue);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Список преимуществ */
+        .feature-list {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .feature-list li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* Блок контактов */
+        .contact-info {
+            background: #fff8e1;
+            border: 2px dashed var(--clash-gold);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .contact-row span { margin-right: 10px; font-size: 1.2em; }
+
+        /* Форма */
+        .form-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; font-size: 0.9em; font-weight: 600; margin-bottom: 5px; color: #666; }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: 0.3s;
+            background: #fafafa;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--clash-blue);
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: var(--clash-gold);
+            color: var(--primary-blue);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            box-shadow: 0 4px 0 #d4ac0d;
+        }
+
+        .btn:hover {
+            background: var(--clash-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #b7950b;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b7950b;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #7f8c8d;
+            box-shadow: none;
+            margin-top: 15px;
+            font-size: 0.9em;
+            text-decoration: underline;
+        }
+        .btn-secondary:hover {
+            background: transparent;
+            color: var(--primary-blue);
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Анимация */
+        .page { display: none; animation: slideUp 0.5s ease-out; }
+        .page.active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        
+        <!-- СТРАНИЦА 1: ПРОЕКТ (Буст Кубков) -->
+        <div id="page-project" class="page active">
+            <div class="project-badge">Мой Проект</div>
+            <h1>Clash Boost</h1>
+            <p>Сервис безопасного повышения кубков в Clash Royale.</p>
+
+            <ul class="feature-list">
+                <li>Автоматический поиск боя</li>
+                <li>Умная стратегия игры</li>
+                <li>Безопасно для аккаунта</li>
+                <li>Экономия вашего времени</li>
+            </ul>
+
+            <button class="btn" onclick="switchPage('page-contacts')">
+                Моя информация ➡️
+            </button>
+        </div>
+
+        <!-- СТРАНИЦА 2: КОНТАКТЫ -->
+        <div id="page-contacts" class="page">
+            <h1>Контакты</h1>
+            <p>Свяжитесь со мной для обсуждения деталей.</p>
+
+            <div class="contact-info">
+                <div class="contact-row"><span>👤</span> Данила</div>
+                <div class="contact-row"><span>📧</span> rofy27@mail.ru</div>
+                <div class="contact-row"><span>📍</span> Россия, Воронеж</div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Спасибо! Я свяжусь с вами.');">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" placeholder="Как вас зовут?" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="example@mail.ru" required>
+                </div>
+                <div class="form-group">
+                    <label>Комментарий</label>
+                    <textarea rows="3" placeholder="Сколько кубков нужно поднять?" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Отправить ✉️</button>
+            </form>
+
+            <button class="btn btn-secondary" onclick="switchPage('page-project')">
+                ⬅️ Вернуться к проекту
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
